@@ -1,0 +1,1558 @@
+<html>
+	<head>
+		<title>Election Slate</title>
+		<link rel="shortcut icon" href="file:///Users/devinpease/Documents/Devin/Coding/HTML:CSS/Election/favicon.ico">
+		<link rel="apple-touch-icon" href="file:///Users/devinpease/Documents/Devin/Coding/HTML:CSS/Election/favicon.png">
+		<style>
+			body {
+				margin: 0;
+				padding: 0;
+				font-family: monospace;
+				width: fit-content;
+				height: fit-content;
+			}
+
+			section {
+				width: fit-content;
+				height: fit-content;
+				margin: 5px;
+				padding: 5px;
+				border-color: black;
+				border-width: 5px;
+				border-style: solid;
+			}
+
+			h1, h2, h3 {
+				margin: 5px;
+			}
+
+			.institution {
+				border-width: 5px;
+				border-style: solid;
+				display: flex;
+				margin: 5px;
+				padding: 5px;
+				width: fit-content;
+				height: fit-content;
+			}
+
+			.institution.republican {
+				border-color: #E81B23;
+			}
+
+			.institution.democratic {
+				border-color: #1A43C1;
+			}
+
+			.institution.undecided {
+				border-color: lightgrey;
+			}
+
+			.institution.mixed {
+				border-color: #812F72;
+			}
+
+			.delegation {
+				border-width: 5px;
+				border-style: solid;
+				margin: 5px;
+				display: block;
+				width: fit-content;
+				text-align: center;
+			}
+
+			.delegation.republican {
+				border-color: #E81B23;
+			}
+
+			.delegation.democratic {
+				border-color: #1A43C1;
+			}
+
+			.delegation.undecided {
+				border-color: lightgrey;
+			}
+
+			.delegation.mixed {
+				border-color: #812F72;
+			}
+
+			.position {
+				height: 30px;
+				width: 30px;
+				border-radius: 50%;
+				background-color: while;
+				font-weight: bold;
+				font-size: 15px;
+				color: white;
+				line-height: 30px;
+				text-align: center;
+				margin: 5px;
+			}
+
+			.position.republican {
+				color: white;
+				background-color: #E81B23;
+			}
+
+			.position.democratic {
+				color: white;
+				background-color: #1A43C1;
+			}
+
+			.position.undecided {
+				color: black;
+				background-color: lightgrey;
+			}
+		</style>
+		<script>
+			let data_xxxx = {
+				College: {
+					AL: ["", "", "", "", "", "", "", "", ""],
+					AK: ["", "", ""],
+					AZ: ["", "", "", "", "", "", "", "", "", "", ""],
+					AR: ["", "", "", "", "", ""],
+					CA: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					CO: ["", "", "", "", "", "", "", "", "", ""],
+					CT: ["", "", "", "", "", "", ""],
+					DE: ["", "", ""],
+					FL: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					GA: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					HI: ["", "", "", ""],
+					ID: ["", "", "", ""],
+					IL: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					IN: ["", "", "", "", "", "", "", "", "", "", ""],
+					IA: ["", "", "", "", "", ""],
+					KS: ["", "", "", "", "", ""],
+					KY: ["", "", "", "", "", "", "", ""],
+					LA: ["", "", "", "", "", "", "", ""],
+					ME: ["", "", "", ""],
+					MD: ["", "", "", "", "", "", "", "", "", ""],
+					MA: ["", "", "", "", "", "", "", "", "", "", ""],
+					MI: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					MN: ["", "", "", "", "", "", "", "", "", ""],
+					MS: ["", "", "", "", "", ""],
+					MO: ["", "", "", "", "", "", "", "", "", ""],
+					MT: ["", "", "", ""],
+					NE: ["", "", "", "", ""],
+					NV: ["", "", "", "", "", ""],
+					NH: ["", "", "", ""],
+					NJ: ["", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					NM: ["", "", "", "", ""],
+					NY: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					NC: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					ND: ["", "", ""],
+					OH: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					OK: ["", "", "", "", "", "", ""],
+					OR: ["", "", "", "", "", "", "", ""],
+					PA: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					RI: ["", "", "", ""],
+					SC: ["", "", "", "", "", "", "", "", ""],
+					SD: ["", "", ""],
+					TN: ["", "", "", "", "", "", "", "", "", "", ""],
+					TX: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					UT: ["", "", "", "", "", ""],
+					VT: ["", "", ""],
+					VA: ["", "", "", "", "", "", "", "", "", "", "", "", ""],
+					WA: ["", "", "", "", "", "", "", "", "", "", "", ""],
+					WV: ["", "", "", ""],
+					WI: ["", "", "", "", "", "", "", "", "", ""],
+					WY: ["", "", ""],
+					DC: ["", "", ""],
+				},
+
+				Senate: {
+					AL: ["_", "", ""],
+					AK: ["_", "", ""],
+					AZ: ["", "_", ""],
+					AR: ["_", "", ""],
+					CA: ["", "_", ""],
+					CO: ["_", "", ""],
+					CT: ["", "_", ""],
+					DE: ["", "", "_"],
+					FL: ["", "_", ""],
+					GA: ["_", "", ""],
+					HI: ["", "_", ""],
+					ID: ["_", "", ""],
+					IL: ["_", "", ""],
+					IN: ["", "_", ""],
+					IA: ["_", "", ""],
+					KS: ["_", "", ""],
+					KY: ["_", "", ""],
+					LA: ["_", "", ""],
+					ME: ["", "", "_"],
+					MD: ["", "_", ""],
+					MA: ["", "", "_"],
+					MI: ["", "_", ""],
+					MN: ["", "", "_"],
+					MS: ["", "", "_"],
+					MO: ["", "", "_"],
+					MT: ["", "", "_"],
+					NE: ["", "_", ""],
+					NV: ["", "", "_"],
+					NH: ["_", "", ""],
+					NJ: ["", "", "_"],
+					NM: ["", "", "_"],
+					NY: ["", "_", ""],
+					NC: ["_", "", ""],
+					ND: ["", "_", ""],
+					OH: ["", "_", ""],
+					OK: ["_", "", ""],
+					OR: ["_", "", ""],
+					PA: ["", "_", ""],
+					RI: ["", "", "_"],
+					SC: ["_", "", ""],
+					SD: ["_", "", ""],
+					TN: ["", "", "_"],
+					TX: ["", "", "_"],
+					UT: ["", "_", ""],
+					VT: ["", "_", ""],
+					VA: ["", "", "_"],
+					WA: ["", "_", ""],
+					WV: ["", "", "_"],
+					WI: ["", "_", ""],
+					WY: ["", "", "_"],
+				},
+
+				House: {
+					AL: ["", "", "", "", "", "", ""],
+					AK: [""],
+					AZ: ["", "", "", "", "", "", "", "", ""],
+					AR: ["", "", "", ""],
+					CA: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					CO: ["", "", "", "", "", "", "", ""],
+					CT: ["", "", "", "", ""],
+					DE: [""],
+					FL: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					GA: ["", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					HI: ["", ""],
+					ID: ["", ""],
+					IL: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					IN: ["", "", "", "", "", "", "", "", ""],
+					IA: ["", "", "", ""],
+					KS: ["", "", "", ""],
+					KY: ["", "", "", "", "", ""],
+					LA: ["", "", "", "", "", ""],
+					ME: ["", ""],
+					MD: ["", "", "", "", "", "", "", ""],
+					MA: ["", "", "", "", "", "", "", "", ""],
+					MI: ["", "", "", "", "", "", "", "", "", "", "", "", ""],
+					MN: ["", "", "", "", "", "", "", ""],
+					MS: ["", "", "", ""],
+					MO: ["", "", "", "", "", "", "", ""],
+					MT: ["", ""],
+					NE: ["", "", ""],
+					NV: ["", "", "", ""],
+					NH: ["", ""],
+					NJ: ["", "", "", "", "", "", "", "", "", "", "", ""],
+					NM: ["", "", ""],
+					NY: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					NC: ["", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					ND: [""],
+					OH: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					OK: ["", "", "", "", ""],
+					OR: ["", "", "", "", "", ""],
+					PA: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					RI: ["", ""],
+					SC: ["", "", "", "", "", "", ""],
+					SD: [""],
+					TN: ["", "", "", "", "", "", "", "", ""],
+					TX: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					UT: ["", "", "", ""],
+					VT: [""],
+					VA: ["", "", "", "", "", "", "", "", "", "", ""],
+					WA: ["", "", "", "", "", "", "", "", "", ""],
+					WV: ["", ""],
+					WI: ["", "", "", "", "", "", "", ""],
+					WY: [""],
+				},};
+
+			let data_2022 = {
+				Senate: {
+					AL: ["_", "R", "R"],
+					AK: ["_", "R", "R"],
+					AZ: ["D", "_", "D"],
+					AR: ["_", "R", "R"],
+					CA: ["D", "_", "D"],
+					CO: ["_", "D", "D"],
+					CT: ["D", "_", "D"],
+					DE: ["D", "D", "_"],
+					FL: ["R", "_", "R"],
+					GA: ["_", "D", "D"],
+					HI: ["D", "_", "D"],
+					ID: ["_", "R", "R"],
+					IL: ["_", "D", "D"],
+					IN: ["R", "_", "R"],
+					IA: ["_", "R", "R"],
+					KS: ["_", "R", "R"],
+					KY: ["_", "R", "R"],
+					LA: ["_", "R", "R"],
+					ME: ["D", "R", "_"],
+					MD: ["D", "_", "D"],
+					MA: ["D", "D", "_"],
+					MI: ["D", "D", "_"],
+					MN: ["D", "D", "_"],
+					MS: ["R", "R", "_"],
+					MO: ["R", "_", "R"],
+					MT: ["D", "R", "_"],
+					NE: ["R", "R", "_"],
+					NV: ["D", "_", "D"],
+					NH: ["_", "D", "D"],
+					NJ: ["D", "D", "_"],
+					NM: ["D", "D", "_"],
+					NY: ["D", "_", "D"],
+					NC: ["_", "R", "R"],
+					ND: ["R", "_", "R"],
+					OH: ["D", "_", "R"],
+					OK: ["_", "R", "R"],
+					OR: ["_", "D", "D"],
+					PA: ["D", "_", "D"],
+					RI: ["D", "D", "_"],
+					SC: ["_", "R", "R"],
+					SD: ["_", "R", "R"],
+					TN: ["R", "R", "_"],
+					TX: ["R", "R", "_"],
+					UT: ["R", "_", "R"],
+					VT: ["D", "_", "D"],
+					VA: ["D", "D", "_"],
+					WA: ["D", "_", "D"],
+					WV: ["D", "R", "_"],
+					WI: ["D", "_", "R"],
+					WY: ["R", "R", "_"],
+				},
+
+				House: {
+					AL: ["R", "R", "R", "R", "R", "R", "D"],
+					AK: ["D"],
+					AZ: ["R", "R", "D", "D", "R", "R", "D", "R", "R"],
+					AR: ["R", "R", "R", "R"],
+					CA: ["R", "D", "R", "D", "R", "D", "D", "D", "D", "D", "D", "D", "R", "D", "D", "D", "D", "D", "D", "", "D", "R", "R", "D", "D", "D", "R", "D", "D", "D", "D", "D", "D", "D", "D", "D", "D", "D", "D", "R", "R", "D", "D", "D", "R", "D", "D", "R", "D", "D", "D", "D"],
+					CO: ["D", "D", "R", "R", "R", "D", "D", "D"],
+					CT: ["D", "D", "D", "D", "D"],
+					DE: ["D"],
+					FL: ["R", "R", "R", "R", "R", "R", "R", "R", "D", "D", "R", "R", "R", "D", "R", "R", "R", "R", "R", "D", "R", "D", "D", "D", "D", "R", "R", "R"],
+					GA: ["R", "D", "R", "D", "D", "R", "D", "R", "R", "R", "R", "R", "D", "R"],
+					HI: ["D", "D"],
+					ID: ["R", "R"],
+					IL: ["D", "D", "D", "D", "D", "D", "D", "D", "D", "D", "D", "R", "D", "D", "R", "R", "D"],
+					IN: ["D", "R", "R", "R", "R", "R", "D", "R", "R"],
+					IA: ["R", "R", "R", "R"],
+					KS: ["R", "R", "D", "R"],
+					KY: ["R", "R", "D", "R", "R", "R"],
+					LA: ["R", "D", "R", "R", "R", "R"],
+					ME: ["D", "D"],
+					MD: ["R", "D", "D", "D", "D", "D", "D", "D"],
+					MA: ["D", "D", "D", "D", "D", "D", "D", "D", "D"],
+					MI: ["R", "R", "D", "R", "R", "D", "D", "D", "R", "R", "D", "D", "D"],
+					MN: ["R", "D", "D", "D", "D", "R", "R", "R"],
+					MS: ["R", "D", "R", "R"],
+					MO: ["D", "R", "R", "R", "D", "R", "R", "R"],
+					MT: ["R", "R"],
+					NE: ["R", "R", "R"],
+					NV: ["D", "R", "D", "D"],
+					NH: ["D", "D"],
+					NJ: ["D", "R", "D", "R", "D", "D", "R", "D", "D", "D", "D", "D"],
+					NM: ["D", "D", "D"],
+					NY: ["R", "R", "", "R", "D", "D", "D", "D", "D", "D", "R", "D", "D", "D", "D", "D", "R", "D", "R", "D", "R", "R", "R", "R", "D", ""],
+					NC: ["D", "D", "R", "D", "R", "D", "R", "R", "R", "R", "R", "D", "D", "D"],
+					ND: ["R"],
+					OH: ["D", "R", "D", "R", "R", "", "R", "R", "D", "R", "D", "R", "D", "R", "R"],
+					OK: ["R", "R", "R", "R", "R"],
+					OR: ["D", "R", "D", "D", "R", "D"],
+					PA: ["R", "D", "D", "D", "D", "D", "D", "D", "R", "R", "R", "D", "R", "R", "R", "R", "D"],
+					RI: ["D", "D"],
+					SC: ["R", "R", "R", "R", "R", "D", "R"],
+					SD: ["R"],
+					TN: ["R", "R", "R", "R", "R", "R", "R", "R", "D"],
+					TX: ["R", "R", "R", "R", "R", "R", "D", "R", "D", "R", "R", "R", "R", "R", "R", "D", "R", "D", "R", "D", "R", "R", "R", "R", "R", "R", "R", "D", "D", "D", "R", "D", "D", "D", "D", "R", "D", "R"],
+					UT: ["R", "R", "R", "R"],
+					VT: ["D"],
+					VA: ["R", "R", "D", "D", "R", "R", "D", "D", "R", "D", "D"],
+					WA: ["D", "D", "D", "D", "R", "R", "D", "D", "D", "D"],
+					WV: ["R", "R"],
+					WI: ["R", "D", "R", "D", "R", "R", "R", "R"],
+					WY: ["R"],
+				},};
+
+			let data_2024 = {
+				College: {
+					AL: ["", "", "", "", "", "", "", "", ""],
+					AK: ["", "", ""],
+					AZ: ["", "", "", "", "", "", "", "", "", "", ""],
+					AR: ["", "", "", "", "", ""],
+					CA: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					CO: ["", "", "", "", "", "", "", "", "", ""],
+					CT: ["", "", "", "", "", "", ""],
+					DE: ["", "", ""],
+					FL: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					GA: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					HI: ["", "", "", ""],
+					ID: ["", "", "", ""],
+					IL: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					IN: ["", "", "", "", "", "", "", "", "", "", ""],
+					IA: ["", "", "", "", "", ""],
+					KS: ["", "", "", "", "", ""],
+					KY: ["", "", "", "", "", "", "", ""],
+					LA: ["", "", "", "", "", "", "", ""],
+					ME: ["", "", "", ""],
+					MD: ["", "", "", "", "", "", "", "", "", ""],
+					MA: ["", "", "", "", "", "", "", "", "", "", ""],
+					MI: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					MN: ["", "", "", "", "", "", "", "", "", ""],
+					MS: ["", "", "", "", "", ""],
+					MO: ["", "", "", "", "", "", "", "", "", ""],
+					MT: ["", "", "", ""],
+					NE: ["", "", "", "", ""],
+					NV: ["", "", "", "", "", ""],
+					NH: ["", "", "", ""],
+					NJ: ["", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					NM: ["", "", "", "", ""],
+					NY: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					NC: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					ND: ["", "", ""],
+					OH: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					OK: ["", "", "", "", "", "", ""],
+					OR: ["", "", "", "", "", "", "", ""],
+					PA: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					RI: ["", "", "", ""],
+					SC: ["", "", "", "", "", "", "", "", ""],
+					SD: ["", "", ""],
+					TN: ["", "", "", "", "", "", "", "", "", "", ""],
+					TX: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					UT: ["", "", "", "", "", ""],
+					VT: ["", "", ""],
+					VA: ["", "", "", "", "", "", "", "", "", "", "", "", ""],
+					WA: ["", "", "", "", "", "", "", "", "", "", "", ""],
+					WV: ["", "", "", ""],
+					WI: ["", "", "", "", "", "", "", "", "", ""],
+					WY: ["", "", ""],
+					DC: ["", "", ""],
+				},
+
+				Senate: {
+					AL: ["_", "R", "R"],
+					AK: ["_", "R", "R"],
+					AZ: ["", "_", "D"],
+					AR: ["_", "R", "R"],
+					CA: ["", "_", "D"],
+					CO: ["_", "D", "D"],
+					CT: ["", "_", "D"],
+					DE: ["", "D", "_"],
+					FL: ["", "_", "R"],
+					GA: ["_", "D", "D"],
+					HI: ["", "_", "D"],
+					ID: ["_", "R", "R"],
+					IL: ["_", "D", "D"],
+					IN: ["", "_", "R"],
+					IA: ["_", "R", "R"],
+					KS: ["_", "R", "R"],
+					KY: ["_", "R", "R"],
+					LA: ["_", "R", "R"],
+					ME: ["", "R", "_"],
+					MD: ["", "_", "D"],
+					MA: ["", "D", "_"],
+					MI: ["", "D", "_"],
+					MN: ["", "D", "_"],
+					MS: ["", "R", "_"],
+					MO: ["", "_", "R"],
+					MT: ["", "R", "_"],
+					NE: ["", "R", "_"],
+					NV: ["", "_", "D"],
+					NH: ["_", "D", "D"],
+					NJ: ["", "D", "_"],
+					NM: ["", "D", "_"],
+					NY: ["", "_", "D"],
+					NC: ["_", "R", "R"],
+					ND: ["", "_", "R"],
+					OH: ["", "_", "R"],
+					OK: ["_", "R", "R"],
+					OR: ["_", "D", "D"],
+					PA: ["", "_", "D"],
+					RI: ["", "D", "_"],
+					SC: ["_", "R", "R"],
+					SD: ["_", "R", "R"],
+					TN: ["", "R", "_"],
+					TX: ["", "R", "_"],
+					UT: ["", "_", "R"],
+					VT: ["", "_", "D"],
+					VA: ["", "D", "_"],
+					WA: ["", "_", "D"],
+					WV: ["", "R", "_"],
+					WI: ["", "_", "R"],
+					WY: ["", "R", "_"],
+				},
+
+				House: {
+					AL: ["", "", "", "", "", "", ""],
+					AK: [""],
+					AZ: ["", "", "", "", "", "", "", "", ""],
+					AR: ["", "", "", ""],
+					CA: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					CO: ["", "", "", "", "", "", "", ""],
+					CT: ["", "", "", "", ""],
+					DE: [""],
+					FL: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					GA: ["", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					HI: ["", ""],
+					ID: ["", ""],
+					IL: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					IN: ["", "", "", "", "", "", "", "", ""],
+					IA: ["", "", "", ""],
+					KS: ["", "", "", ""],
+					KY: ["", "", "", "", "", ""],
+					LA: ["", "", "", "", "", ""],
+					ME: ["", ""],
+					MD: ["", "", "", "", "", "", "", ""],
+					MA: ["", "", "", "", "", "", "", "", ""],
+					MI: ["", "", "", "", "", "", "", "", "", "", "", "", ""],
+					MN: ["", "", "", "", "", "", "", ""],
+					MS: ["", "", "", ""],
+					MO: ["", "", "", "", "", "", "", ""],
+					MT: ["", ""],
+					NE: ["", "", ""],
+					NV: ["", "", "", ""],
+					NH: ["", ""],
+					NJ: ["", "", "", "", "", "", "", "", "", "", "", ""],
+					NM: ["", "", ""],
+					NY: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					NC: ["", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					ND: [""],
+					OH: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					OK: ["", "", "", "", ""],
+					OR: ["", "", "", "", "", ""],
+					PA: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					RI: ["", ""],
+					SC: ["", "", "", "", "", "", ""],
+					SD: [""],
+					TN: ["", "", "", "", "", "", "", "", ""],
+					TX: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+					UT: ["", "", "", ""],
+					VT: [""],
+					VA: ["", "", "", "", "", "", "", "", "", "", ""],
+					WA: ["", "", "", "", "", "", "", "", "", ""],
+					WV: ["", ""],
+					WI: ["", "", "", "", "", "", "", ""],
+					WY: [""],
+				},};
+
+			function setInfo() {
+				for (const institution in data) {
+					info[institution].total = 0;
+					info[institution].democratic = 0;
+					info[institution].republican = 0;
+					info[institution].delegation_democratic = 0;
+					info[institution].delegation_republican = 0;
+					info[institution].delegation_mixed = 0;
+
+					for (const delegation in data[institution]) {
+						info[institution][delegation].total = 0;
+						info[institution][delegation].democratic = 0;
+						info[institution][delegation].republican = 0;
+
+						for (const i in data[institution][delegation]) {
+							if (data[institution][delegation][i] != "_") {
+								info[institution][delegation].total++;
+								info[institution].total++;
+							}
+
+							if (data[institution][delegation][i] == "D") {
+								info[institution][delegation].democratic++;
+								info[institution].democratic++;
+							} else if (data[institution][delegation][i] == "R") {
+								info[institution][delegation].republican++;
+								info[institution].republican++;
+							}
+						}
+
+						if (info[institution][delegation].democratic > info[institution][delegation].total / 2) {
+							info[institution].delegation_democratic++;
+						} else if (info[institution][delegation].republican > info[institution][delegation].total / 2) {
+							info[institution].delegation_republican++;
+						} else if (info[institution][delegation].democratic + info[institution][delegation].republican == info[institution][delegation].total) {
+							info[institution].delegation_mixed++;
+						}
+					}
+				}
+			}
+
+			function drawDisplay() {
+				let display = `<h1>US Federal Election Slate</h1>`;
+				display += drawDisplayCollege('College') + drawDisplayCongress('Senate') + drawDisplayCongress('House');
+				document.getElementById("body").innerHTML = display;
+			}
+
+			function drawDisplayCollege(institution) {
+				let display = '';
+				display += `<section><header><h2 style="display:inline;">${institution}</h2>`;
+				display += `<b style="color:#1A43C1;">${info[institution].democratic}</b>/<b style="color:#E81B23;">${info[institution].republican}</b>/<b style="color:grey;">${info[institution].total - info[institution].republican - info[institution].democratic}</b> `;
+				display += `<b style="color:#1A43C1;">${info[institution].delegation_democratic}</b>/<b style="color:#E81B23;">${info[institution].delegation_republican}</b>/<b style="color:#812F72;">${info[institution].delegation_mixed}</b>/<b style="color:grey;">${51 - info[institution].delegation_republican - info[institution].delegation_democratic - info[institution].delegation_mixed}</b></header>`;
+
+				if (info[institution].democratic > info[institution].total / 2) {
+					display += `<div class="institution democratic">`;
+				} else if (info[institution].republican > info[institution].total / 2) {
+					display += `<div class="institution republican">`;
+				} else if (info[institution].democratic + info[institution].republican == info[institution].total) {
+						display += `<div class="institution mixed">`;
+				} else {
+					display += `<div class="institution undecided">`;
+				}
+
+				for (const delegation in data[institution]) {
+					if (info[institution][delegation].democratic > info[institution][delegation].total / 2) {
+						display += `<div class="delegation democratic">`;
+					} else if (info[institution][delegation].republican > info[institution][delegation].total / 2) {
+						display += `<div class="delegation republican">`;
+					} else if (info[institution][delegation].democratic + info[institution][delegation].republican == info[institution][delegation].total) {
+						display += `<div class="delegation mixed">`;
+					} else {
+						display += `<div class="delegation undecided">`;
+					}
+
+					display += `<h3>${delegation}</h3>`;
+
+					if (data[institution][delegation][0] == "D") {
+						display += `<div class="position democratic" onclick="updateData('${institution}','${delegation}'); drawDisplay()">#AL</div>`;
+					} else if (data[institution][delegation][0] == "R") {
+						display += `<div class="position republican" onclick="updateData('${institution}','${delegation}'); drawDisplay()">#AL</div>`;
+					} else if (data[institution][delegation][0] == "") {
+						display += `<div class="position undecided" onclick="updateData('${institution}','${delegation}'); drawDisplay()">#AL</div>`;
+					} else {
+						display += `<div class="position" onclick="updateDatas('${institution}','${delegation}')"></div>`;
+					}
+
+					if (data[institution][delegation] == data[institution].ME || data[institution][delegation] == data[institution].NE) {
+						for (let i = 2; i < data[institution][delegation].length; i++) {
+							if (data[institution][delegation][i] == "D") {
+								display += `<div class="position democratic" onclick="updateData('${institution}','${delegation}',${i}); drawDisplay()">#${Number(i)-1}</div>`;
+							} else if (data[institution][delegation][i] == "R") {
+								display += `<div class="position republican" onclick="updateData('${institution}','${delegation}',${i}); drawDisplay()">#${Number(i)-1}</div>`;
+							} else if (data[institution][delegation][i] == "") {
+								display += `<div class="position undecided" onclick="updateData('${institution}','${delegation}',${i}); drawDisplay()">#${Number(i)-1}</div>`;
+							} else {
+								display += `<div class="position" onclick="updateData('${institution}','${delegation}',${i})"></div>`;
+							}
+						}
+					}
+
+					display += `</div>`;
+				}
+
+				display += `</div></section>`;
+
+				return display;
+			}
+
+			function drawDisplayCongress(institution) {
+				let display = '';
+				display += `<section><header><h2 style="display:inline;">${institution}</h2>`;
+				display += `<b style="color:#1A43C1;">${info[institution].democratic}</b>/<b style="color:#E81B23;">${info[institution].republican}</b>/<b style="color:grey;">${info[institution].total - info[institution].republican - info[institution].democratic}</b> `;
+				display += `<b style="color:#1A43C1;">${info[institution].delegation_democratic}</b>/<b style="color:#E81B23;">${info[institution].delegation_republican}</b>/<b style="color:#812F72;">${info[institution].delegation_mixed}</b>/<b style="color:grey;">${50 - info[institution].delegation_republican - info[institution].delegation_democratic - info[institution].delegation_mixed}</b></header>`;
+
+				if (info[institution].democratic > info[institution].total / 2) {
+					display += `<div class="institution democratic">`;
+				} else if (info[institution].republican > info[institution].total / 2) {
+					display += `<div class="institution republican">`;
+				} else if (info[institution].democratic + info[institution].republican == info[institution].total) {
+						display += `<div class="institution mixed">`;
+				} else {
+					display += `<div class="institution undecided">`;
+				}
+
+				for (const delegation in data[institution]) {
+					if (info[institution][delegation].democratic > info[institution][delegation].total / 2) {
+						display += `<div class="delegation democratic">`;
+					} else if (info[institution][delegation].republican > info[institution][delegation].total / 2) {
+						display += `<div class="delegation republican">`;
+					} else if (info[institution][delegation].democratic + info[institution][delegation].republican == info[institution][delegation].total) {
+						display += `<div class="delegation mixed">`;
+					} else {
+						display += `<div class="delegation undecided">`;
+					}
+
+					display += `<h3>${delegation}</h3>`;
+
+					for (const i in data[institution][delegation]) {
+						if (data[institution][delegation][i] == "D") {
+							display += `<div class="position democratic" onclick="updateData('${institution}','${delegation}',${i}); drawDisplay()">#${Number(i)+1}</div>`;
+						} else if (data[institution][delegation][i] == "R") {
+							display += `<div class="position republican" onclick="updateData('${institution}','${delegation}',${i}); drawDisplay()">#${Number(i)+1}</div>`;
+						} else if (data[institution][delegation][i] == "") {
+							display += `<div class="position undecided" onclick="updateData('${institution}','${delegation}',${i}); drawDisplay()">#${Number(i)+1}</div>`;
+						} else {
+							display += `<div class="position" onclick="updateData('${institution}','${delegation}',${i})"></div>`;
+						}
+					}
+
+					display += `</div>`;
+				}
+
+				display += `</div></section>`;
+
+				return display;
+			}
+
+			function updateData(institution, delegation, number) {
+				if (info[institution][delegation].democratic > info[institution][delegation].total / 2) {
+					info[institution].delegation_democratic--;
+				} else if (info[institution][delegation].republican > info[institution][delegation].total / 2) {
+					info[institution].delegation_republican--;
+				} else if (info[institution][delegation].democratic + info[institution][delegation].republican == info[institution][delegation].total) {
+					info[institution].delegation_mixed--;
+				}
+
+				if (number == undefined) {
+					if (data[institution][delegation] == data[institution].ME || data[institution][delegation] == data[institution].NE) {
+						if (data[institution][delegation][0] == "R") {
+							data[institution][delegation][0] = "";
+							info[institution].republican -= 2;
+							info[institution][delegation].republican -= 2;
+						} else if (data[institution][delegation][0] == "") {
+							data[institution][delegation][0] = "D";
+							info[institution].democratic += 2;
+							info[institution][delegation].democratic += 2;
+						} else if (data[institution][delegation][0] == "D") {
+							data[institution][delegation][0] = "R";
+							info[institution].democratic -= 2;
+							info[institution][delegation].democratic -= 2;
+							info[institution].republican += 2;
+							info[institution][delegation].republican += 2;
+						}
+					} else {
+						if (data[institution][delegation][0] == "R") {
+							data[institution][delegation][0] = "";
+							info[institution].republican -= data[institution][delegation].length;
+							info[institution][delegation].republican -= data[institution][delegation].length;
+						} else if (data[institution][delegation][0] == "") {
+							data[institution][delegation][0] = "D";
+							info[institution].democratic += data[institution][delegation].length;
+							info[institution][delegation].democratic += data[institution][delegation].length;
+						} else if (data[institution][delegation][0] == "D") {
+							data[institution][delegation][0] = "R";
+							info[institution].democratic -= data[institution][delegation].length;
+							info[institution][delegation].democratic -= data[institution][delegation].length;
+							info[institution].republican += data[institution][delegation].length;
+							info[institution][delegation].republican += data[institution][delegation].length;
+						}
+					}
+				} else {
+					if (data[institution][delegation][number] == "R") {
+						data[institution][delegation][number] = "";
+						info[institution].republican--;
+						info[institution][delegation].republican--;
+					} else if (data[institution][delegation][number] == "") {
+						data[institution][delegation][number] = "D";
+						info[institution].democratic++;
+						info[institution][delegation].democratic++;
+					} else if (data[institution][delegation][number] == "D") {
+						data[institution][delegation][number] = "R";
+						info[institution].democratic--;
+						info[institution][delegation].democratic--;
+						info[institution].republican++;
+						info[institution][delegation].republican++;
+					}
+				}
+
+				if (info[institution][delegation].democratic > info[institution][delegation].total / 2) {
+					info[institution].delegation_democratic++;
+				} else if (info[institution][delegation].republican > info[institution][delegation].total / 2) {
+					info[institution].delegation_republican++;
+				} else if (info[institution][delegation].democratic + info[institution][delegation].republican == info[institution][delegation].total) {
+					info[institution].delegation_mixed++;
+				}
+			}
+		</script>
+	</head>
+	<body id="body">
+		<script>
+			let data = data_2024;
+			let info = {
+				College: {
+					total: 0,
+					democratic: 0,
+					republican: 0,
+					delegation_democratic: 0,
+					delegation_republican: 0,
+					delegation_mixed: 0,
+
+					AL: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					AK: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					AZ: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					AR: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					CA: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					CO: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					CT: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					DE: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					FL: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					GA: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					HI: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					ID: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					IL: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					IN: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					IA: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					KS: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					KY: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					LA: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					ME: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					MD: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					MA: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					MI: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					MN: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					MS: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					MO: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					MT: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					NE: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					NV: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					NH: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					NJ: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					NM: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					NY: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					NC: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					ND: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					OH: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					OK: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					OR: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					PA: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					RI: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					SC: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					SD: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					TN: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					TX: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					UT: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					VT: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					VA: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					WA: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					WV: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					WI: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					WY: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					DC: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+				},
+
+				Senate: {
+					total: 0,
+					democratic: 0,
+					republican: 0,
+					delegation_democratic: 0,
+					delegation_republican: 0,
+					delegation_mixed: 0,
+
+					AL: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					AK: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					AZ: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					AR: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					CA: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					CO: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					CT: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					DE: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					FL: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					GA: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					HI: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					ID: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					IL: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					IN: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					IA: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					KS: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					KY: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					LA: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					ME: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					MD: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					MA: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					MI: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					MN: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					MS: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					MO: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					MT: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					NE: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					NV: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					NH: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					NJ: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					NM: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					NY: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					NC: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					ND: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					OH: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					OK: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					OR: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					PA: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					RI: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					SC: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					SD: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					TN: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					TX: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					UT: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					VT: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					VA: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					WA: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					WV: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					WI: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+					WY: {
+						total: 0,
+						democratic: 0,
+						republican: 0,	
+					},
+				},
+
+				House: {
+					total: 0,
+					democratic: 0,
+					republican: 0,
+					delegation_democratic: 0,
+					delegation_republican: 0,
+					delegation_mixed: 0,
+
+					AL: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					AK: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					AZ: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					AR: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					CA: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					CO: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					CT: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					DE: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					FL: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					GA: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					HI: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					ID: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					IL: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					IN: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					IA: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					KS: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					KY: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					LA: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					ME: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					MD: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					MA: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					MI: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					MN: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					MS: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					MO: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					MT: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					NE: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					NV: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					NH: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					NJ: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					NM: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					NY: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					NC: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					ND: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					OH: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					OK: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					OR: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					PA: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					RI: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					SC: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					SD: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					TN: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					TX: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					UT: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					VT: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					VA: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					WA: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					WV: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					WI: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+					WY: {
+						total: 0,
+						democratic: 0,
+						republican: 0,
+					},
+				},};
+
+			setInfo();
+			drawDisplay();
+		</script>
+	</body>
+</html>
